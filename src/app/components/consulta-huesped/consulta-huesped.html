@@ -1,0 +1,105 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">hotel</mat-icon>
+    <span role="heading" aria-level="1">Consulta de Huéspedes</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms2"
+        class="form-grid"
+        autocomplete="off"
+        (ngSubmit)="filtrar()"
+        style="margin-top: 20px;">
+
+    <!-- Campo 1: Nacionalidad -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nacionalidad</mat-label>
+      <input matInput formControlName="nacionalidad" placeholder="Ej. Peruana" maxlength="50" />
+    </mat-form-field>
+
+    <!-- Campo 2: Tipo de huésped -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tipo de Huésped</mat-label>
+      <mat-select formControlName="tipo" placeholder="Seleccione un tipo">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (tipo of lstTipos(); track tipo.idDataCatalogo) {
+          <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>search</mat-icon>
+        <span>Filtrar</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+
+  </form>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" style="margin-top: 20px;"></mat-progress-bar>
+  }
+
+  <mat-form-field appearance="outline" class="w-100" style="margin-top: 20px;">
+    <mat-label>Buscar en los resultados</mat-label>
+    <input matInput (keyup)="aplicarFiltroRapido($event)" placeholder="Usuario, tipo, nacionalidad, teléfono..." />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <table mat-table matSort [dataSource]="dataSource" class="mat-elevation-z8 table">
+
+    <ng-container matColumnDef="idHuesped">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Código </th>
+      <td mat-cell *matCellDef="let h"> {{ h.idHuesped }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="usuario">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Usuario </th>
+      <td mat-cell *matCellDef="let h"> {{ nombreUsuario(h) }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tipoHuesped">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo de Huésped </th>
+      <td mat-cell *matCellDef="let h"> {{ h.tipoHuesped?.descripcion }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="nacionalidad">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nacionalidad </th>
+      <td mat-cell *matCellDef="let h"> {{ h.nacionalidad }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="telefono">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Teléfono </th>
+      <td mat-cell *matCellDef="let h"> {{ h.telefono }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+      <td mat-cell *matCellDef="let h">
+        <span class="estado" [class.activo]="h.estado == '1'">
+          {{ h.estado == '1' ? 'Activo' : 'Inactivo' }}
+        </span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">No se encontraron huéspedes</td>
+    </tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]"
+                 [pageSize]="10"
+                 showFirstLastButtons
+                 aria-label="Paginación de huéspedes">
+  </mat-paginator>
+
+</div>

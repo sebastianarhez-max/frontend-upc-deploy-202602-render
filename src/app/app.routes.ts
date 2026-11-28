@@ -15,6 +15,11 @@ import { TransaccionCompras } from './components/transaccion-compras/transaccion
 import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
 import { ReporteProveedor } from './components/reporte-proveedor/reporte-proveedor';
 
+// ===== Grupo 05 - Huesped (Arias Hernandez Cristhian Sebastian) =====
+import { RegistroHuesped } from './components/registro-huesped/registro-huesped';
+import { ConsultaHuesped } from './components/consulta-huesped/consulta-huesped';
+import { ReporteHuesped } from './components/reporte-huesped/reporte-huesped';
+
 
 export const routes: Routes = [
 
@@ -60,4 +65,9 @@ export const routes: Routes = [
     //npm install jspdf jspdf-autotable xlsx  
     //npm ls jspdf jspdf-autotable xlsx
     { path: 'reporteProveedorTabla', component: ReporteProveedorTabla },
+
+    // ===== Grupo 05 - Huesped =====
+    { path: 'registroHuesped', component: RegistroHuesped },
+    { path: 'consultaHuesped', component: ConsultaHuesped },
+    { path: 'reporteHuesped', component: ReporteHuesped },
 ];

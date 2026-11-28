@@ -5,6 +5,7 @@ import { Categoria } from '../models/categoria';
 import { Pais } from '../models/pais';
 import { Datacatalogo } from '../models/datacatalogo';
 import { AppSettings } from '../app.settings';
+import { TipoHuesped, UsuarioHuesped } from '../models/huesped';
 
 
 @Injectable({
@@ -24,5 +25,14 @@ export class UtilService {
 
   listaTipoProveedor(): Observable<Datacatalogo[]>{
     return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoProveedor')
+  }
+
+  // ===== Combos de Huesped (Grupo 05) =====
+  listaUsuarios(): Observable<UsuarioHuesped[]>{
+    return this.http.get<UsuarioHuesped[]>(AppSettings.API_ENDPOINT + '/util/listaUsuarios')
+  }
+
+  listaTipoHuesped(): Observable<TipoHuesped[]>{
+    return this.http.get<TipoHuesped[]>(AppSettings.API_ENDPOINT + '/util/listaTipoHuesped')
   }
 }

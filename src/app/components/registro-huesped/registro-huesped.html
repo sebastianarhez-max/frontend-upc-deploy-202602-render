@@ -1,0 +1,93 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">hotel</mat-icon>
+    <span role="heading">Registro de Huésped</span>
+  </mat-toolbar>
+
+  <form
+    [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+    <!-- Usuario -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Usuario</mat-label>
+      <mat-select formControlName="usuario" placeholder="Seleccione un usuario">
+        @for (u of lstUsuarios(); track u.idUsuario) {
+          <mat-option [value]="u.idUsuario">{{ nombreUsuario(u) }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix aria-hidden="true">person</mat-icon>
+      @if (getError('usuario')) {
+        <mat-error>{{ getError('usuario') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Tipo de huésped -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tipo de Huésped</mat-label>
+      <mat-select formControlName="tipoHuesped" placeholder="Seleccione un tipo">
+        @for (t of lstTipos(); track t.idDataCatalogo) {
+          <mat-option [value]="t.idDataCatalogo">{{ t.descripcion }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix aria-hidden="true">badge</mat-icon>
+      @if (getError('tipoHuesped')) {
+        <mat-error>{{ getError('tipoHuesped') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Nacionalidad -->
+    <mat-form-field appearance="outline" class="w-100" hintLabel="Máximo 50 caracteres">
+      <mat-label>Nacionalidad</mat-label>
+      <input matInput formControlName="nacionalidad" placeholder="Ej. Peruana" maxlength="50" />
+      <mat-icon matSuffix aria-hidden="true">public</mat-icon>
+      @if (getError('nacionalidad')) {
+        <mat-error>{{ getError('nacionalidad') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Teléfono -->
+    <mat-form-field appearance="outline" class="w-100" hintLabel="9 dígitos, empieza con 9">
+      <mat-label>Teléfono</mat-label>
+      <input matInput formControlName="telefono" placeholder="Ej. 987000111" maxlength="9" />
+      <mat-icon matSuffix aria-hidden="true">phone</mat-icon>
+      @if (getError('telefono')) {
+        <mat-error>{{ getError('telefono') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Estado -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option value="1">Activo</mat-option>
+        <mat-option value="0">Inactivo</mat-option>
+      </mat-select>
+      <mat-icon matSuffix aria-hidden="true">toggle_on</mat-icon>
+      @if (getError('estado')) {
+        <mat-error>{{ getError('estado') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Botón -->
+    <div class="grid-full form-actions">
+      <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="forms.invalid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          <span>{{ isSubmitting() ? 'Registrando...' : 'Registrar Huésped' }}</span>
+        </button>
+    </div>
+  </form>
+</div>
